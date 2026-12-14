@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#070a12">
+  <title>NEONSEC // Cybersecurity Toolkit</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="noise"></div><div class="orb orb-a"></div><div class="orb orb-b"></div>
+  <div class="shell">
+    <aside class="sidebar glass">
+      <a class="brand" href="#"><span class="brand-mark">N</span><span>NEON<span class="accent">SEC</span><small>SECURITY TOOLKIT</small></span></a>
+      <div class="side-label">WORKSPACE</div>
+      <nav>
+        <a class="nav-link active" href="#overview"><span>◈</span> Overview</a>
+        <a class="nav-link" href="#network"><span>⌁</span> Network & IP</a>
+        <a class="nav-link" href="#lookup"><span>⌕</span> Lookup tools</a>
+        <a class="nav-link" href="#crypto"><span>⛨</span> Crypto lab</a>
+        <a class="nav-link" href="#opsec"><span>◉</span> OPSEC checklist</a>
+        <a class="nav-link" href="#recon"><span>⌗</span> Recon lab</a>
+        <a class="nav-link" href="#vault"><span>⛨</span> Crypto vault</a>
+        <a class="nav-link" href="#terminal"><span>›_</span> Terminal</a>
+        <a class="nav-link" href="#safety"><span>✓</span> Safety checker</a>
+      </nav>
+      <div class="side-bottom"><div class="status-dot"></div><div><b>LOCAL SESSION</b><small>Interface prête</small></div><span class="live">LIVE</span></div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar"><div class="crumb">WORKSPACE <span>/</span> <b>OVERVIEW</b></div><div class="top-right"><span class="pill"><i></i> SYSTEM ONLINE</span><span class="avatar">YS</span></div></header>
+      <section class="hero reveal" id="overview">
+        <div><div class="eyebrow"><span class="eyebrow-line"></span> DEFENSIVE SECURITY CONSOLE</div>
+        <h1>Stay sharp.<br><em>Stay invisible.</em></h1>
+        <p>Une boîte à outils légère pour analyser tes informations réseau, vérifier tes habitudes OPSEC et manipuler des empreintes cryptographiques.</p>
+        <div class="hero-actions"><a class="btn primary" href="#network">Explorer les outils <span>↗</span></a><span class="hero-note">BUILD 01.26 <b>•</b> CLIENT-SIDE</span></div></div>
+        <div class="hero-graphic"><div class="ring ring-one"></div><div class="ring ring-two"></div><div class="core"><span>Ｎ</span><small>SECURE<br>BY DESIGN</small></div><div class="orbit-tag tag-one">IP / DNS</div><div class="orbit-tag tag-two">SHA-256</div><div class="orbit-tag tag-three">OPSEC</div></div>
+      </section>
+
+      <section class="stats reveal">
+        <div class="stat glass"><span class="stat-icon">⌁</span><div><small>TOOLS AVAILABLE</small><strong>07</strong></div><span class="stat-foot">READY</span></div>
+        <div class="stat glass"><span class="stat-icon">◈</span><div><small>SESSION MODE</small><strong>CLIENT</strong></div><span class="stat-foot">LOCAL</span></div>
+        <div class="stat glass"><span class="stat-icon">⛨</span><div><small>SECURITY FOCUS</small><strong>DEFENSIVE</strong></div><span class="stat-foot">OPSEC</span></div>
+      </section>
+
+      <div class="section-head reveal" id="network"><div><div class="eyebrow">01 / NETWORK INTELLIGENCE</div><h2>Network <em>tools</em></h2></div><span class="section-meta">PUBLIC DATA ONLY</span></div>
+      <section class="tool-grid">
+        <article class="panel glass reveal">
+          <div class="panel-head"><div class="tool-icon">⌁</div><div><h3>Public IP lookup</h3><p>Informations publiques liées à une IP.</p></div><span class="tag">IP</span></div>
+          <div class="field-row"><input id="ipInput" placeholder="Laisser vide pour ton IP publique" autocomplete="off"><button id="ipBtn" class="btn primary">LOOKUP</button></div>
+          <div id="ipResult" class="result muted">En attente d'une recherche…</div>
+        </article>
+        <article class="panel glass reveal">
+          <div class="panel-head"><div class="tool-icon">⌖</div><div><h3>DNS lookup</h3><p>Résolution DNS via DNS-over-HTTPS.</p></div><span class="tag">DNS</span></div>
+          <div class="field-row"><input id="dnsInput" placeholder="example.com" autocomplete="off"><select id="dnsType"><option>A</option><option>AAAA</option><option>MX</option><option>TXT</option><option>NS</option><option>CNAME</option></select><button id="dnsBtn" class="btn primary">QUERY</button></div>
+          <div id="dnsResult" class="result muted">Entre un nom de domaine pour commencer.</div>
+        </article>
+        <article class="panel glass reveal" id="ports">
+          <div class="panel-head"><div class="tool-icon">▤</div><div><h3>Port reference</h3><p>Identifier les ports et services courants.</p></div><span class="tag">PORTS</span></div>
+          <div class="field-row"><input id="portInput" type="number" min="1" max="65535" placeholder="Ex. 443"><button id="portBtn" class="btn primary">INSPECT</button></div>
+          <div id="portResult" class="result muted">Recherche dans la base de ports courants.</div>
+          <div class="hint">Ce module identifie les services habituels. Il ne lance aucun scan réseau.</div>
+        </article>
+      </section>
+
+      <div class="section-head reveal" id="lookup"><div><div class="eyebrow">02 / RECON & ANALYSIS</div><h2>Lookup <em>tools</em></h2></div><span class="section-meta">SAFE INSPECTION</span></div>
+      <section class="tool-grid">
+        <article class="panel glass reveal">
+          <div class="panel-head"><div class="tool-icon">↗</div><div><h3>URL inspector</h3><p>Découper et examiner une URL sans l'ouvrir.</p></div><span class="tag">URL</span></div>
+          <div class="field-row"><input id="urlInput" placeholder="https://example.com/path?x=1"><button id="urlBtn" class="btn primary">ANALYZE</button></div>
+          <div id="urlResult" class="result muted">L'URL sera analysée localement.</div>
+        </article>
+        <article class="panel glass reveal">
+          <div class="panel-head"><div class="tool-icon">⌘</div><div><h3>HTTP / HTTPS guide</h3><p>Raccourcis vers des vérifications externes.</p></div><span class="tag">WEB</span></div>
+          <div class="quick-links"><a target="_blank" rel="noopener" href="https://securityheaders.com/">Security Headers <span>↗</span></a><a target="_blank" rel="noopener" href="https://www.ssllabs.com/ssltest/">SSL Server Test <span>↗</span></a><a target="_blank" rel="noopener" href="https://dns.google/">Google DNS <span>↗</span></a></div>
+          <div class="hint">Utilise ces services uniquement pour des domaines que tu es autorisé à examiner.</div>
+        </article>
+      </section>
+
+      <div class="section-head reveal" id="crypto"><div><div class="eyebrow">03 / CRYPTOGRAPHY</div><h2>Crypto <em>lab</em></h2></div><span class="section-meta">BROWSER-BASED</span></div>
+      <section class="tool-grid">
+        <article class="panel glass reveal">
+          <div class="panel-head"><div class="tool-icon">⛨</div><div><h3>SHA-256 hash</h3><p>Générer une empreinte de texte dans ton navigateur.</p></div><span class="tag">HASH</span></div>
+          <textarea id="hashInput" rows="3" placeholder="Texte à hacher…"></textarea>
+          <div class="field-row"><button id="hashBtn" class="btn primary">GENERATE HASH</button><button id="copyHash" class="btn ghost">COPY</button></div>
+          <div id="hashResult" class="result mono muted">SHA-256 apparaîtra ici.</div>
+        </article>
+        <article class="panel glass reveal">
+          <div class="panel-head"><div class="tool-icon">⟡</div><div><h3>Password generator</h3><p>Créer un mot de passe aléatoire localement.</p></div><span class="tag">RANDOM</span></div>
+          <div class="range-line"><label for="passLength">LONGUEUR <b id="lengthValue">20</b></label><input id="passLength" type="range" min="12" max="48" value="20"></div>
+          <div class="password-output"><code id="passwordOutput">••••••••••••••••••••</code><button id="copyPass" class="icon-btn" title="Copier">▣</button></div>
+          <div class="field-row"><button id="genPass" class="btn primary">GENERATE</button><span class="hint">12–48 caractères</span></div>
+        </article>
+      </section>
+
+      <div class="section-head reveal" id="opsec"><div><div class="eyebrow">04 / PERSONAL SECURITY</div><h2>OPSEC <em>checklist</em></h2></div><span class="section-meta">YOUR HABITS MATTER</span></div>
+      <section class="panel glass reveal opsec-panel">
+        <div class="opsec-intro"><div><h3>Réduis ta surface d'exposition.</h3><p>Coche les habitudes déjà en place. Ta progression est sauvegardée dans cette page uniquement pendant la session.</p></div><div class="score"><strong id="score">0%</strong><small>COMPLETED</small></div></div>
+        <div class="progress"><span id="progressBar"></span></div>
+        <div class="check-grid" id="checklist">
+          <label><input type="checkbox"><span><b>Authentification à deux facteurs</b><small>Activer la 2FA sur les comptes importants.</small></span></label>
+          <label><input type="checkbox"><span><b>Mots de passe uniques</b><small>Un mot de passe différent par service.</small></span></label>
+          <label><input type="checkbox"><span><b>Mises à jour automatiques</b><small>OS, navigateur et applications à jour.</small></span></label>
+          <label><input type="checkbox"><span><b>Liens vérifiés</b><small>Vérifier le domaine avant de se connecter.</small></span></label>
+          <label><input type="checkbox"><span><b>Partage limité</b><small>Éviter de publier infos perso et métadonnées.</small></span></label>
+          <label><input type="checkbox"><span><b>Sauvegardes protégées</b><small>Copies régulières, dont une hors ligne.</small></span></label>
+        </div>
+      </section>
+
+      <div class="section-head reveal" id="recon"><div><div class="eyebrow">05 / PASSIVE RECON</div><h2>Recon <em>lab</em></h2></div><span class="section-meta">PUBLIC SOURCES</span></div>
+      <section class="tool-grid">
+        <article class="panel glass reveal">
+          <div class="panel-head"><div class="tool-icon">◎</div><div><h3>WHOIS / RDAP lookup</h3><p>Consulter les données d'enregistrement publiques.</p></div><span class="tag">RDAP</span></div>
+          <div class="field-row"><input id="rdapInput" placeholder="example.com"><button id="rdapBtn" class="btn primary">LOOKUP</button></div>
+          <div id="rdapResult" class="result muted">Entre un nom de domaine.</div>
+        </article>
+        <article class="panel glass reveal">
+          <div class="panel-head"><div class="tool-icon">⌗</div><div><h3>Subdomain discovery</h3><p>Recherche passive dans les journaux de certificats publics.</p></div><span class="tag">CT LOGS</span></div>
+          <div class="field-row"><input id="subInput" placeholder="example.com"><button id="subBtn" class="btn primary">DISCOVER</button></div>
+          <div id="subResult" class="result muted">Limite la recherche aux domaines que tu possèdes ou es autorisé à auditer.</div>
+        </article>
+        <article class="panel glass reveal">
+          <div class="panel-head"><div class="tool-icon">≋</div><div><h3>HTTP headers check</h3><p>Lecture des headers si le serveur autorise les requêtes navigateur.</p></div><span class="tag">HEADERS</span></div>
+          <div class="field-row"><input id="headersInput" placeholder="https://example.com"><button id="headersBtn" class="btn primary">CHECK</button></div>
+          <div id="headersResult" class="result muted">La politique CORS du site peut bloquer cette vérification.</div>
+        </article>
+        <article class="panel glass reveal">
+          <div class="panel-head"><div class="tool-icon">⌑</div><div><h3>Domain exposure resources</h3><p>Liens vers des contrôles de fuite adaptés aux propriétaires de domaines.</p></div><span class="tag">EXPOSURE</span></div>
+          <div class="quick-links"><a target="_blank" rel="noopener" href="https://haveibeenpwned.com/DomainSearch">Have I Been Pwned · Domain Search <span>↗</span></a><a target="_blank" rel="noopener" href="https://security.google.com/">Google Security Checkup <span>↗</span></a></div>
+          <div class="hint">La vérification HIBP d'un domaine exige une preuve de contrôle. Ne saisis jamais de mot de passe ici.</div>
+        </article>
+      </section>
+
+      <div class="section-head reveal" id="vault"><div><div class="eyebrow">06 / ENCRYPTION VAULT</div><h2>Crypto <em>vault</em></h2></div><span class="section-meta">AES-256-GCM · LOCAL</span></div>
+      <section class="panel glass reveal">
+        <div class="panel-head"><div class="tool-icon">⛨</div><div><h3>AES-256-GCM encryption</h3><p>Chiffrement et déchiffrement dans ton navigateur, sans envoyer le texte à un serveur.</p></div><span class="tag">256-BIT</span></div>
+        <div class="field-row key-row"><input id="aesKey" spellcheck="false" autocomplete="off" placeholder="Clé secrète hexadécimale (64 caractères)"><button id="newAesKey" class="btn ghost">GENERATE KEY</button><button id="copyAesKey" class="btn ghost">COPY KEY</button></div>
+        <div class="hint">Garde une copie privée de ta clé. Si tu la perds, le texte chiffré ne pourra pas être récupéré. Une clé affichée dans une conversation ou partagée n'est plus secrète.</div>
+        <textarea id="aesPlain" rows="3" placeholder="Texte à chiffrer ou texte déchiffré…"></textarea>
+        <div class="field-row"><button id="encryptBtn" class="btn primary">ENCRYPT</button><button id="decryptBtn" class="btn ghost">DECRYPT</button></div>
+        <div class="result mono" id="aesResult">Le résultat chiffré (format NEONSEC1) apparaîtra ici.</div>
+        <div class="field-row"><button id="copyAesResult" class="btn ghost">COPY RESULT</button></div>
+      </section>
+      <div class="section-head reveal" id="terminal"><div><div class="eyebrow">07 / CONSOLE</div><h2>Neon <em>terminal</em></h2></div><span class="section-meta">SIMULATED CONSOLE</span></div>
+      <section class="panel glass reveal terminal-panel"><div class="terminal-top"><span>● ● ●</span><span>neonsec@local:~</span><span>CLIENT MODE</span></div><div id="terminalOut" class="terminal-out"><p><b>NEONSEC</b> local console initialized.</p><p>Type <code>help</code> to see available demo commands.</p></div><form id="terminalForm" class="terminal-form"><span>›</span><input id="terminalInput" autocomplete="off" spellcheck="false" placeholder="help"><button class="btn primary">RUN</button></form></section>
+
+
+      <div class="section-head reveal" id="safety"><div><div class="eyebrow">08 / THREAT CHECK</div><h2>Safety <em>inspector</em></h2></div><span class="section-meta">LOCAL ANALYSIS</span></div>
+      <section class="tool-grid">
+        <article class="panel glass reveal">
+          <div class="panel-head"><div class="tool-icon">⌕</div><div><h3>URL safety check</h3><p>Analyse les signaux suspects avant d'ouvrir un lien.</p></div><span class="tag">URL SCAN</span></div>
+          <div class="field-row"><input id="safeUrlInput" placeholder="https://example.com/login"><button id="safeUrlBtn" class="btn primary">CHECK URL</button></div>
+          <div id="safeUrlResult" class="result muted">Colle une adresse web pour examiner sa structure.</div>
+          <div class="quick-links safety-links"><a id="vtUrlLink" target="_blank" rel="noopener" href="https://www.virustotal.com/gui/home/url">Check with VirusTotal <span>↗</span></a><a id="gSafeLink" target="_blank" rel="noopener" href="https://transparencyreport.google.com/safe-browsing/search">Google Safe Browsing <span>↗</span></a></div>
+          <div class="hint">Les liens externes ouvrent des services tiers. Ne colle pas de lien privé contenant un jeton ou un code d'accès. Une analyse locale ne garantit jamais qu'un site est sûr.</div>
+        </article>
+        <article class="panel glass reveal">
+          <div class="panel-head"><div class="tool-icon">▣</div><div><h3>File safety check</h3><p>Analyse locale du nom, du type, de la taille et du hash.</p></div><span class="tag">FILE SCAN</span></div>
+          <label class="file-drop" for="safeFileInput"><span class="file-drop-icon">＋</span><b>Choisir un fichier</b><small>Le fichier reste dans ton navigateur — aucun upload automatique.</small><input id="safeFileInput" type="file"></label>
+          <div id="safeFileResult" class="result muted">Sélectionne un fichier pour commencer.</div>
+          <div class="hint">Ce contrôle n'est pas un antivirus : il ne détecte pas tous les malwares et n'exécute pas le fichier. Pour un verdict antivirus, vérifie le hash auprès d'un service réputé ou utilise un antivirus à jour.</div>
+        </article>
+      </section>
+
+      <footer><span>NEONSEC <b>© 2026</b></span><span>BUILT FOR LEARNING · USE RESPONSIBLY</span><a href="#overview">BACK TO TOP ↑</a></footer>
+    </main>
+  </div>
+  <div id="toast" class="toast">Copied</div>
+  <script src="app.js"></script>
+</body>
+</html>
